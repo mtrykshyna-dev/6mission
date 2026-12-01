@@ -1,7 +1,6 @@
 $('start').addEventListener('click', start);
 $('reset').addEventListener('click', reset);
 $('duration').addEventListener('change', reset);
-$('next').addEventListener('click', advance); // TODO: заборони обхід рівнів.
 document.querySelectorAll('[data-signal]').forEach((button) => {
   button.addEventListener('click', () => {
     if (!isPlaying() || state.level !== 1 || state.phase !== 'input') return;
@@ -16,7 +15,7 @@ document.querySelectorAll('[data-signal]').forEach((button) => {
 $('reaction').addEventListener('click', () => {
   if (!isPlaying() || state.level !== 3) return;
   if (state.phase === 'waiting') {
-    // TODO: зарахуй помилку.
+    mistake();
   } else if (state.phase === 'active') {
     const ms = Math.round(performance.now() - state.signalTime);
     advance();

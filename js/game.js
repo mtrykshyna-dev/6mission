@@ -29,14 +29,14 @@ function later(callback, delay) {
 function stopTimers() {
   clearInterval(state.timer);
   state.timer = null;
-  // TODO: скасуй заплановані сигнали.
+  cancelPending();
 }
 
 function isPlaying() {
   if (state.status !== 'playing') return false;
   if (performance.now() >= state.deadline) {
-    $('clock').textContent = '0'; // TODO: завершуй гру.
-    return true;
+    finish('lost');
+    return false;
   }
   return true;
 }
@@ -53,9 +53,9 @@ function finish(status) {
 
 function render() {
   const playing = state.status === 'playing';
-  $('start').disabled = false;
+  $('start').disabled = playing;
   $('duration').disabled = playing;
-  $('next').disabled = !playing;
+  $('next').disabled = true; // Рівень проходиться лише правильною відповіддю.
   $('memory').hidden = !playing || state.level !== 1;
   $('logic').hidden = !playing || state.level !== 2;
   $('reaction-panel').hidden = !playing || state.level !== 3;
@@ -77,8 +77,8 @@ function reset() {
 }
 
 function start() {
-  // TODO: не допускай повторного запуску.
-  if (state.status !== 'playing') reset();
+  if (state.status === 'playing') return;
+  reset();
   state.status = 'playing';
   state.deadline = performance.now() + Number($('duration').value) * 1000;
   state.timer = setInterval(tick, 100);
