@@ -22,4 +22,4 @@ $('reaction').addEventListener('click', () => {
     $('status').textContent += ` · Реакція: ${ms} мс`;
   }
 });
-reset();
+reset();  

@@ -18,3 +18,4 @@ cases.forEach(([expected, actual, result], i) => {
   document.getElementById('results').append(li);
 });
 document.getElementById('summary').textContent = `${passed}/8 PASS`;
+  
